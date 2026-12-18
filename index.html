@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DEAL X SUMXT — SMM Dashboard</title>
+<style>
+:root{--bg:#0b0b12;--panel:#141421;--panel2:#1b1b2b;--line:#29293d;--text:#f4f2ff;--muted:#9695ad;--purple:#8b5cf6;--pink:#d946ef;--green:#36d399;--yellow:#fbbf24}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#24143e 0,transparent 32%),var(--bg);color:var(--text);font:15px Inter,system-ui,Arial,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}
+aside{background:#10101a;border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:24px}
+.logo{display:flex;align-items:center;gap:11px;padding:0 8px}.logo-mark{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,var(--purple),var(--pink));display:grid;place-items:center;font-weight:900}.logo b{letter-spacing:.7px}.logo small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:3px}
+.nav-label{color:#6e6d82;font-size:10px;font-weight:800;letter-spacing:1.5px;padding:0 12px;margin-bottom:-12px}.nav{display:grid;gap:6px}.nav button{border:0;background:transparent;color:#aaa9bd;text-align:left;padding:12px;border-radius:11px;display:flex;gap:12px;align-items:center}.nav button.active,.nav button:hover{background:#242039;color:white}.nav button.active{box-shadow:inset 3px 0 var(--purple)}.ico{width:20px;text-align:center}
+.side-bottom{margin-top:auto;background:linear-gradient(135deg,#251744,#171528);border:1px solid #3c2a5c;border-radius:15px;padding:15px}.side-bottom small{color:#b9a8db}.side-bottom b{display:block;margin:7px 0}
+main{padding:28px 34px;max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:28px}.eyebrow{color:#b59aff;font-size:11px;font-weight:800;letter-spacing:2px}.top h1{font-size:27px;margin:6px 0}.muted{color:var(--muted)}.profile{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);padding:8px 12px;border-radius:30px}.avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--purple),var(--pink));display:grid;place-items:center;font-weight:800}
+.notice{padding:13px 16px;border:1px solid #59432a;background:#241d15;border-radius:12px;color:#f5d69c;margin-bottom:22px;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}.card{background:linear-gradient(145deg,#191927,#13131e);border:1px solid var(--line);border-radius:16px;padding:18px}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.stat-icon{width:34px;height:34px;display:grid;place-items:center;background:#28203e;border-radius:10px;color:#c5a9ff}.stat-num{font-size:27px;font-weight:800;margin:13px 0 4px}.stat-foot{color:#85849b;font-size:11px}
+.content-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.section-head h2{font-size:17px;margin:0}.link{border:0;background:none;color:#b99aff;font-weight:700}
+.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.quick button{background:#1b1b2b;border:1px solid var(--line);border-radius:13px;padding:15px;text-align:left;color:white}.quick button:hover{border-color:var(--purple);transform:translateY(-1px)}.quick strong{display:block;margin:9px 0 4px}.quick small{color:var(--muted)}
+.activity{display:grid;gap:13px}.activity-row{display:flex;align-items:center;gap:11px}.activity-icon{width:34px;height:34px;background:#252039;border-radius:10px;display:grid;place-items:center}.activity-row b{font-size:13px}.activity-row small{display:block;color:var(--muted);margin-top:3px}
+.page{display:none}.page.active{display:block}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}.field{background:#10101a;border:1px solid var(--line);color:white;border-radius:10px;padding:11px 12px;min-width:180px;outline:none}.field:focus{border-color:var(--purple)}.btn{border:0;border-radius:10px;padding:11px 16px;background:linear-gradient(135deg,var(--purple),var(--pink));color:white;font-weight:800}.btn.secondary{background:#28283a;border:1px solid var(--line)}.btn:disabled{opacity:.5;cursor:not-allowed}
+table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;color:var(--muted);font-weight:600;padding:12px;border-bottom:1px solid var(--line)}td{padding:14px 12px;border-bottom:1px solid #252536}tr:last-child td{border:0}.tag{font-size:11px;padding:5px 8px;border-radius:20px;background:#2a243e;color:#cdbbff}.empty{text-align:center;color:var(--muted);padding:28px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.form-group{display:grid;gap:7px}.form-group label{font-size:12px;color:var(--muted)}.form-group .field{width:100%}.full{grid-column:1/-1}.price{font-size:22px;font-weight:800;color:#d8c4ff}.service-card{display:flex;justify-content:space-between;gap:15px;align-items:center}.service-card p{margin:5px 0;color:var(--muted);font-size:12px}.service-card .btn{white-space:nowrap}
+.toast{position:fixed;bottom:22px;right:22px;background:#242039;border:1px solid #60469a;padding:13px 17px;border-radius:12px;display:none;z-index:5}
+.mobile-menu{display:none}
+@media(max-width:900px){.app{grid-template-columns:1fr}aside{position:fixed;z-index:4;left:-260px;top:0;bottom:0;width:245px;transition:.25s}aside.open{left:0}.mobile-menu{display:inline-flex}.stats{grid-template-columns:repeat(2,1fr)}.content-grid{grid-template-columns:1fr}main{padding:20px 16px}.top h1{font-size:22px}}
+@media(max-width:520px){.stats{gap:8px}.card{padding:13px}.stat-num{font-size:22px}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.profile span{display:none}table{min-width:570px}.table-wrap{overflow:auto}.quick{grid-template-columns:1fr 1fr}}
+</style></head>
+<body>
+<div class="app">
+<aside id="sidebar">
+ <div class="logo"><div class="logo-mark">DX</div><div><b>DEAL X SUMXT</b><small>GROW WITH STRATEGY</small></div></div>
+ <div class="nav-label">WORKSPACE</div>
+ <nav class="nav">
+  <button class="active" data-page="dashboard"><span class="ico">▦</span> Dashboard</button>
+  <button data-page="services"><span class="ico">◈</span> Services</button>
+  <button data-page="neworder"><span class="ico">＋</span> New Order</button>
+  <button data-page="orders"><span class="ico">▤</span> My Orders</button>
+  <button data-page="wallet"><span class="ico">◉</span> Wallet</button>
+ </nav>
+ <div class="nav-label">ACCOUNT</div>
+ <nav class="nav"><button data-page="profile"><span class="ico">◎</span> Profile & Support</button></nav>
+ <div class="side-bottom"><small>YOUR GROWTH PARTNER</small><b>Build real reach.</b><small>Quality content • Real audiences • Clear reporting</small></div>
+</aside>
+<main>
+ <div class="top"><div><button class="btn secondary mobile-menu" onclick="toggleMenu()">☰</button><div class="eyebrow">DEAL X SUMXT / WORKSPACE</div><h1 id="pageTitle">Dashboard overview</h1><div class="muted" id="pageSub">Welcome back. Let's grow your presence.</div></div><div class="profile"><div class="avatar">S</div><span>Sumxt Admin</span></div></div>
+ <div class="notice">⚠ Demo mode: this is a front-end prototype. No real payments, followers, views, or provider orders are processed yet.</div>
+ <section class="page active" id="dashboard">
+  <div class="stats">
+   <div class="card"><div class="stat-top">Wallet balance <span class="stat-icon">₹</span></div><div class="stat-num" id="dashBalance">₹0.00</div><div class="stat-foot">Demo balance</div></div>
+   <div class="card"><div class="stat-top">Total orders <span class="stat-icon">▤</span></div><div class="stat-num" id="dashOrders">0</div><div class="stat-foot">Orders placed in this demo</div></div>
+   <div class="card"><div class="stat-top">In progress <span class="stat-icon">◷</span></div><div class="stat-num" id="dashProgress">0</div><div class="stat-foot">Awaiting provider connection</div></div>
+   <div class="card"><div class="stat-top">Completed <span class="stat-icon">✓</span></div><div class="stat-num">0</div><div class="stat-foot">No live orders yet</div></div>
+  </div>
+  <div class="content-grid">
+   <div class="panel"><div class="section-head"><h2>Quick actions</h2></div><div class="quick">
+    <button onclick="showPage('neworder')"><span>＋</span><strong>Create an order</strong><small>Choose a marketing service</small></button>
+    <button onclick="showPage('services')"><span>◈</span><strong>Explore services</strong><small>See available packages</small></button>
+    <button onclick="showPage('wallet')"><span>₹</span><strong>Wallet</strong><small>Demo balance & payments</small></button>
+    <button onclick="showPage('orders')"><span>▤</span><strong>Track orders</strong><small>View your order history</small></button>
+   </div></div>
+   <div class="panel"><div class="section-head"><h2>Recent activity</h2><button class="link" onclick="showPage('orders')">View all</button></div><div class="activity" id="recent"><div class="empty">No activity yet. Your demo orders will appear here.</div></div></div>
+  </div>
+ </section>
+ <section class="page" id="services"><div class="panel"><div class="section-head"><h2>Marketing services</h2><span class="tag">Transparent packages</span></div><div class="toolbar"><input class="field" id="serviceSearch" placeholder="Search services…" oninput="renderServices()"><select class="field" id="categoryFilter" onchange="renderServices()"><option value="all">All categories</option><option>Instagram</option><option>YouTube</option><option>Creator support</option></select></div><div id="serviceList"></div></div></section>
+ <section class="page" id="neworder"><div class="panel"><div class="section-head"><h2>Create a new order</h2><span class="tag">Demo checkout</span></div><div class="form-grid">
+  <div class="form-group full"><label>Choose a service</label><select class="field" id="orderService" onchange="updateEstimate()"></select></div>
+  <div class="form-group full"><label>Public profile / video / post URL</label><input class="field" id="orderUrl" placeholder="https://…"></div>
+  <div class="form-group"><label>Quantity / package</label><input class="field" type="number" id="quantity" min="1" value="1" oninput="updateEstimate()"></div>
+  <div class="form-group"><label>Estimated price</label><div class="price" id="estimate">₹99.00</div></div>
+  <div class="full"><button class="btn" onclick="placeOrder()">Place demo order</button> <span class="muted" style="font-size:12px">Creates a local sample record only.</span></div>
+ </div></div></section>
+ <section class="page" id="orders"><div class="panel"><div class="section-head"><h2>My orders</h2><span class="tag" id="orderCount">0 orders</span></div><div class="table-wrap"><table><thead><tr><th>Order ID</th><th>Service</th><th>Link</th><th>Amount</th><th>Status</th></tr></thead><tbody id="orderRows"><tr><td colspan="5" class="empty">No orders placed yet.</td></tr></tbody></table></div></div></section>
+ <section class="page" id="wallet"><div class="content-grid"><div class="panel"><div class="section-head"><h2>Wallet balance</h2></div><div class="stat-num" id="walletBalance">₹0.00</div><p class="muted">This prototype does not accept or store money.</p><button class="btn" disabled>Add funds — payment gateway not connected</button></div><div class="panel"><h2 style="font-size:17px">Payment setup</h2><p class="muted">To accept real INR payments, connect a verified payment gateway (such as Razorpay) on a secure backend, complete KYC, and configure signed webhooks. Never collect card/UPI credentials directly in this demo.</p></div></div></section>
+ <section class="page" id="profile"><div class="panel"><h2 style="font-size:17px">Profile & support</h2><p class="muted">DEAL X SUMXT · India · Currency: INR (₹)</p><p>Support email and WhatsApp can be added after you confirm the official business contact details.</p><div class="notice">Only public links should be submitted. Never share account passwords, OTPs, or private login details.</div></div></section>
+</main></div><div class="toast" id="toast"></div>
+<script>
+const services=[
+{id:1,cat:"Instagram",name:"Instagram Content Audit",desc:"Profile review, bio suggestions and content improvement checklist.",price:99,unit:"per profile"},
+{id:2,cat:"Instagram",name:"Reel Editing + Captions",desc:"Short-form edit with clean subtitles and hook-focused pacing.",price:199,unit:"per reel"},
+{id:3,cat:"YouTube",name:"YouTube Thumbnail Design",desc:"Custom thumbnail concept designed for clarity and click appeal.",price:149,unit:"per thumbnail"},
+{id:4,cat:"YouTube",name:"YouTube SEO Setup",desc:"Title, description, tags and metadata recommendations.",price:199,unit:"per video"},
+{id:5,cat:"Creator support",name:"30-Day Content Calendar",desc:"A practical posting plan with topic and hook ideas.",price:299,unit:"per plan"},
+{id:6,cat:"Creator support",name:"Social Media Strategy Call",desc:"One-to-one planning session for organic audience growth.",price:499,unit:"per session"}
+];
+let orders=[],balance=0;
+const money=n=>"₹"+Number(n).toFixed(2);
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));const names={dashboard:["Dashboard overview","Welcome back. Let's grow your presence."],services:["Services","Choose a transparent marketing package."],neworder:["New order","Select a service and review the estimate."],orders:["My orders","Your demo order history."],wallet:["Wallet","INR wallet preview."],profile:["Profile & support","Account information and help."]};document.getElementById('pageTitle').textContent=names[id][0];document.getElementById('pageSub').textContent=names[id][1];document.getElementById('sidebar').classList.remove('open');if(id==="neworder")fillSelect();if(id==="services")renderServices();if(id==="orders")renderOrders();}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function toggleMenu(){document.getElementById('sidebar').classList.toggle('open')}
+function toast(s){let t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
+function renderServices(){let q=(document.getElementById('serviceSearch')?.value||'').toLowerCase(),c=document.getElementById('categoryFilter')?.value||'all';let list=services.filter(s=>(c==='all'||s.cat===c)&&(s.name+' '+s.desc).toLowerCase().includes(q));document.getElementById('serviceList').innerHTML=list.map(s=>`<div class="service-card" style="padding:15px 0;border-bottom:1px solid var(--line)"><div><span class="tag">${s.cat}</span><h3 style="font-size:15px;margin:9px 0 0">${s.name}</h3><p>${s.desc}</p><small class="muted">${s.unit}</small></div><div style="text-align:right"><div class="price">${money(s.price)}</div><button class="btn" style="margin-top:9px" onclick="chooseService(${s.id})">Order</button></div></div>`).join('')||'<div class="empty">No matching services.</div>'}
+function fillSelect(){document.getElementById('orderService').innerHTML=services.map(s=>`<option value="${s.id}">${s.name} — ${money(s.price)}</option>`).join('');updateEstimate()}
+function chooseService(id){showPage('neworder');document.getElementById('orderService').value=id;updateEstimate()}
+function updateEstimate(){let s=services.find(x=>x.id==document.getElementById('orderService').value)||services[0];let q=Math.max(1,Number(document.getElementById('quantity').value)||1);document.getElementById('estimate').textContent=money(s.price*q)}
+function placeOrder(){let s=services.find(x=>x.id==document.getElementById('orderService').value)||services[0],url=document.getElementById('orderUrl').value.trim(),q=Math.max(1,Number(document.getElementById('quantity').value)||1);if(!url.startsWith('https://')&&!url.startsWith('http://')){toast('Please enter a valid public URL.');return}orders.unshift({id:'DX'+String(Date.now()).slice(-6),service:s.name,url,amount:s.price*q,status:'Demo — not submitted'});renderOrders();updateStats();document.getElementById('orderUrl').value='';toast('Demo order saved locally. No provider was contacted.');showPage('orders')}
+function renderOrders(){document.getElementById('orderCount').textContent=orders.length+' orders';document.getElementById('orderRows').innerHTML=orders.length?orders.map(o=>`<tr><td><b>${o.id}</b></td><td>${o.service}</td><td><a href="${o.url}" target="_blank" rel="noopener" style="color:#b99aff">Open link ↗</a></td><td>${money(o.amount)}</td><td><span class="tag">${o.status}</span></td></tr>`).join(''):'<tr><td colspan="5" class="empty">No orders placed yet.</td></tr>';document.getElementById('recent').innerHTML=orders.length?orders.slice(0,4).map(o=>`<div class="activity-row"><div class="activity-icon">▤</div><div><b>${o.service}</b><small>${o.id} · ${o.status}</small></div></div>`).join(''):'<div class="empty">No activity yet. Your demo orders will appear here.</div>'}
+function updateStats(){document.getElementById('dashOrders').textContent=orders.length;document.getElementById('dashProgress').textContent=0}
+fillSelect();renderServices();
+</script></body></html>
